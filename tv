@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Live TV</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+<style>
+body{
+    margin:20px;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    display:flex;
+    gap:20px;
+}
+
+.video-box{
+    flex:2;
+}
+
+.info-box{
+    flex:1;
+}
+
+.card{
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:15px;
+    margin-bottom:15px;
+}
+
+video{
+    width:100%;
+    max-height:500px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="video-box">
+    <video id="video" controls autoplay></video>
+</div>
+
+<div class="info-box">
+    <div class="card">
+        <h3>📺 ช่องรายการ</h3>
+        <p>รายละเอียดช่อง</p>
+    </div>
+
+    <div class="card">
+        <h3>📢 จัดมา 3 ขวด </h3>
+        <p>ข้อความประชาสัมพันธ์</p>
+    </div>
+
+    <div class="card">
+        <h3>📞 ครัวห้อง ป</h3>
+        <p>Line / Facebook / Website</p>
+    </div>
+</div>
+
+</div>
+
+<script>
+var video = document.getElementById('video');
+var videoSrc = 'https://unlock2.inwstream.com/transcoder_F1/aismonomaxsports1_inwiptv.stream/chunks.m3u8?nimblesessionid=6979746&wmsAuthSign=c2VydmVyX3RpbWU9Ni8yMC8yMDI2IDQ6MjY6MjMgUE0maGFzaF92YWx1ZT0xWVVUUXpvUHZYT28zLzJGSkNVcG1RPT0mdmFsaWRtaW51dGVzPTI=';
+
+if(Hls.isSupported()){
+    var hls = new Hls();
+    hls.loadSource(videoSrc);
+    hls.attachMedia(video);
+}else{
+    video.src = videoSrc;
+}
+</script>
+
+</body>
+</html>
